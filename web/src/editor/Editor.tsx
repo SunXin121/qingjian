@@ -16,12 +16,14 @@ import { uploadFile } from '../api'
 import { emitAppEvent, onAppEvent } from '../events'
 import { toast } from '../components/dialog'
 import { calloutPlugin, insertCallout, normalizeCalloutMarkdown } from './callout'
+import { detailsPlugins } from './details'
 import { docLinkTrigger, followRename, nodeLinkPath, openDocLinkPicker } from './docLinks'
 import { codeHighlightDark } from './codeDark'
 import { DIAGRAM_TEMPLATES, isDrawingKind, prefersDark, renderPreview, type DrawingKind } from './previews'
 import { previewBlockKeys } from './previewBlocks'
 import { imageRatioRemark } from './imageRatio'
 import { htmlImagesRemark } from './htmlImages'
+import { htmlCompatPlugins } from './htmlCompat'
 import { Prec } from '@codemirror/state'
 import { textDiagramView } from './textDiagram'
 import { imageSizeView } from './imageBlockView'
@@ -332,7 +334,9 @@ export default function Editor({ value, readonly, onChange, onReady }: Props) {
     // CJK-friendly emphasis: `**举例：**获取` is bold although the closing ** sits between
     // punctuation and a letter, which plain CommonMark rejects
     crepe.editor.use(cjkFriendlyRemark)
+    crepe.editor.use(detailsPlugins)
     crepe.editor.use(htmlImagesRemark)
+    crepe.editor.use(htmlCompatPlugins)
     crepe.editor.use(imageRatioRemark)
     crepe.editor.use(calloutPlugin)
     // after Crepe's own code-block view: wraps it to give mermaid / dot blocks their own UI

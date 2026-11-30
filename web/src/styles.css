@@ -27,5 +27,6 @@
 /* unlayered: overrides of third-party editor / drawing styles */
 @import './styles/editor.css';
 @import './styles/callouts.css';
+@import './styles/html-compat.css';
 @import './styles/drawing-modals.css';
 @import './styles/typography.css';

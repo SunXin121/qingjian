@@ -26,7 +26,7 @@ const IMG = /<img\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi
 const ATTR = /([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g
 // tags that may wrap the images without carrying content of their own
 const WRAPPER = /<\/?(?:p|div|center|span|figure|br)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi
-const BLOCK_PARENTS = new Set(['root', 'listItem', 'blockquote', 'footnoteDefinition'])
+const BLOCK_PARENTS = new Set(['root', 'listItem', 'blockquote', 'footnoteDefinition', 'details', 'htmlAlign'])
 
 const decode = (s: string) =>
   s

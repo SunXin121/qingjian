@@ -1,0 +1,259 @@
+/* ---------- HTML compatibility: inline marks, aligned containers, sanitized HTML blocks ---------- */
+
+/* inline marks */
+.ink-editor .milkdown .ProseMirror .ink-html-u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-mark,
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview mark {
+  background: var(--highlight);
+  color: inherit;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-kbd,
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview kbd,
+.ink-editor .milkdown .ProseMirror .ink-html-inline kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 1px;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  line-height: 1.45;
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  vertical-align: 1px;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-sub,
+.ink-editor .milkdown .ProseMirror .ink-html-sup {
+  font-size: 0.76em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-sub {
+  bottom: -0.25em;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-sup {
+  top: -0.45em;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-small {
+  font-size: 0.86em;
+  color: var(--c-text-2);
+}
+
+/* inline rendered HTML */
+.ink-editor .milkdown .ProseMirror .ink-html-inline abbr[title],
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-inline ruby rt,
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview ruby rt {
+  font-size: 0.65em;
+  color: var(--c-text-2);
+}
+.ink-editor .milkdown .ProseMirror .ink-html-inline img {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-inline progress,
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview progress {
+  vertical-align: middle;
+  accent-color: var(--c-primary);
+}
+
+/* HTML comments: subtle in edit mode, hidden in readonly / share view */
+.ink-editor .milkdown .ProseMirror .ink-html-inline-comment {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--c-text-3);
+  background: var(--c-hover);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.ink-editor.readonly .milkdown .ProseMirror .ink-html-inline-comment,
+.ink-editor.readonly .milkdown .ProseMirror .ink-html-block.ink-html-comment {
+  display: none;
+}
+
+/* alignment containers (<div align="...">, <center>, <p align="...">, <h1..h6 align="...">) */
+.ink-editor .milkdown .ProseMirror .ink-html-align {
+  margin: 8px 0;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-align[data-align='center'] img {
+  margin-left: auto;
+  margin-right: auto;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-align[data-align='right'] img {
+  margin-left: auto;
+}
+
+/* sanitized HTML blocks */
+.ink-editor .milkdown .ProseMirror .ink-html-block {
+  position: relative;
+  margin: 12px 0;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block.ProseMirror-selectednode {
+  outline: 2px solid color-mix(in srgb, var(--c-primary) 45%, transparent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block.ink-html-comment {
+  margin: 6px 0;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block.ink-html-comment .ink-html-block-preview {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--c-text-3);
+  background: var(--c-hover);
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: pre-wrap;
+}
+
+/* hover edit button */
+.ink-editor .ink-html-edit-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  padding: 3px 9px;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  background: var(--c-panel);
+  color: var(--c-text-2);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur-fast), background var(--dur-fast), color var(--dur-fast);
+  box-shadow: var(--shadow-sm);
+}
+.ink-editor .ink-html-block:hover .ink-html-edit-btn,
+.ink-editor .ink-html-edit-btn:focus-visible {
+  opacity: 1;
+}
+.ink-editor .ink-html-edit-btn:hover {
+  background: var(--c-hover);
+  color: var(--c-text);
+}
+.ink-editor.readonly .ink-html-edit-btn,
+.ink-editor .ink-html-block.ink-html-comment .ink-html-edit-btn {
+  display: none;
+}
+
+/* source editor for HTML blocks */
+.ink-editor .ink-html-editor {
+  border: 1px solid var(--c-border-strong);
+  border-radius: 10px;
+  background: var(--c-surface);
+  overflow: hidden;
+}
+.ink-editor .ink-html-editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-bg);
+}
+.ink-editor .ink-html-editor-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-text-3);
+}
+.ink-editor .ink-html-done-btn {
+  padding: 2px 10px;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  background: var(--c-panel);
+  color: var(--c-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+.ink-editor .ink-html-done-btn:hover {
+  background: var(--c-hover);
+}
+.ink-editor .ink-html-textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* rendered HTML block content typography */
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview {
+  overflow-x: auto;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94em;
+  margin: 4px 0;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview th,
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview td {
+  padding: 8px 12px;
+  border: 1px solid var(--c-border);
+  text-align: left;
+  vertical-align: top;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview th {
+  font-weight: 600;
+  background: var(--c-surface);
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview caption {
+  caption-side: bottom;
+  padding-top: 6px;
+  font-size: 13px;
+  color: var(--c-text-3);
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview figure {
+  margin: 0;
+  text-align: center;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--c-text-3);
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview dl {
+  margin: 4px 0;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview dt {
+  font-weight: 600;
+  margin-top: 8px;
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview dd {
+  margin: 2px 0 6px 20px;
+  color: var(--c-text-2);
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview img,
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview video,
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview audio {
+  max-width: 100%;
+  border-radius: var(--radius);
+}
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview video,
+.ink-editor .milkdown .ProseMirror .ink-html-block-preview audio {
+  display: block;
+}

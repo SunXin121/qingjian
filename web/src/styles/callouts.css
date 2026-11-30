@@ -92,3 +92,69 @@
 .ink-callout.ink-collapsed > :not(.ink-callout-title) {
   display: none;
 }
+
+/* ---------- HTML <details> / <summary> blocks ---------- */
+.ink-editor .milkdown .ProseMirror .ink-details {
+  padding: 10px 16px;
+  margin: 10px 0;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: var(--c-surface);
+  box-sizing: border-box;
+}
+.ink-editor .milkdown .ProseMirror .ink-details > p {
+  margin: 4px 0;
+}
+.ink-editor .milkdown .ProseMirror .ink-details-summary {
+  margin: 4px 0;
+  font-weight: 600;
+}
+.ink-editor .milkdown .ProseMirror .ink-details-summary.is-empty {
+  font-weight: normal;
+}
+.ink-editor.readonly .milkdown .ProseMirror .ink-details-summary {
+  cursor: pointer;
+}
+/* suppress Crepe's generic "/" block placeholder inside summary */
+.ink-editor .milkdown .ProseMirror .ink-details-summary.crepe-placeholder::before {
+  display: none;
+}
+.ink-editor .ink-details-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  color: var(--c-text-3);
+  vertical-align: -2px;
+  user-select: none;
+}
+.ink-editor .ink-details-placeholder {
+  font-weight: 600;
+  color: var(--c-text-3);
+}
+.ink-editor .ink-details-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin-left: -4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--c-text-2);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.ink-editor .ink-details-toggle:hover {
+  background: var(--c-hover);
+}
+.ink-editor .ink-details-toggle.open {
+  transform: rotate(90deg);
+}
+.ink-editor .milkdown .ProseMirror .ink-details:not(.ink-collapsed) > .ink-details-summary + * {
+  margin-top: 8px;
+}
+.ink-editor .milkdown .ProseMirror .ink-details.ink-collapsed > :not(.ink-details-summary) {
+  display: none;
+}

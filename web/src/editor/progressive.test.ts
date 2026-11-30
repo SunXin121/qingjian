@@ -24,6 +24,9 @@ describe('splitMarkdown', () => {
       '$$\n' + filler + '\n\nE = mc^2\n$$\n',
       '<!--\n' + filler + '\n\nhidden\n-->\n',
       '<pre>\n' + filler + '\n\nkept\n</pre>\n',
+      '<details>\n<summary>fold</summary>\n\n# heading inside details\n\n' + filler + '\n\nmore text\n\n</details>\n',
+      '<div align="center">\n\n# heading inside div\n\n' + filler + '\n\nmore text\n\n</div>\n',
+      '<table>\n<tr><td>' + filler + '</td></tr>\n\n<tr><td>next</td></tr>\n</table>\n',
     ]
     for (const b of blocks) {
       const md = filler + '\n\n' + b + '\nafter\n'

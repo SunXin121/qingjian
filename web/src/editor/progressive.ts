@@ -23,6 +23,7 @@ const HEADING = /^#{1,6}(?:[ \t]|$)/
 const TEXT_START = /^[\p{L}\p{Script=Han}]/u
 const FENCE = /^ *(`{3,}|~{3,})/
 const HTML_RAW_OPEN = /^ {0,3}<(script|pre|style|textarea)(?:[\s>]|$)/i
+const HTML_CONTAINER_TAG = /<(\/)?(details|div|center|table|figure|dl)(?:\s[^>]*)?>/gi
 
 /**
  * Split markdown into pieces of roughly `head` and then `chunk` characters, at line starts
@@ -38,13 +39,14 @@ export function splitMarkdown(md: string, head = HEAD_SIZE, chunk = CHUNK_SIZE):
   let math = false
   let comment = false
   let raw: string | null = null // closing tag while inside <pre>, <script>, …
+  let htmlDepth = 0
   let prevBlank = false
   let pos = 0
   while (pos < md.length) {
     let end = md.indexOf('\n', pos)
     if (end < 0) end = md.length
     const line = md.slice(pos, end)
-    const inside = fence !== null || math || comment || raw !== null
+    const inside = fence !== null || math || comment || raw !== null || htmlDepth > 0
     if (!inside && pos > start && pos - start >= target && (HEADING.test(line) || (prevBlank && TEXT_START.test(line)))) {
       out.push(md.slice(start, pos))
       start = pos
@@ -69,6 +71,12 @@ export function splitMarkdown(md: string, head = HEAD_SIZE, chunk = CHUNK_SIZE):
       else if (t.startsWith('$$')) math = t.length < 4 || !t.endsWith('$$')
       else if (/^ {0,3}<!--/.test(line)) comment = !line.includes('-->', line.indexOf('<!--') + 4)
       else if (r) raw = line.toLowerCase().includes(`</${r[1].toLowerCase()}>`) ? null : `</${r[1].toLowerCase()}>`
+      else if (line.includes('<')) {
+        for (const m of line.matchAll(HTML_CONTAINER_TAG)) {
+          if (m[1]) htmlDepth = Math.max(0, htmlDepth - 1)
+          else htmlDepth++
+        }
+      }
     }
     prevBlank = line.trim() === ''
     pos = end + 1
