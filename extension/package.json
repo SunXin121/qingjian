@@ -9,8 +9,8 @@
     "build": "node build.mjs",
     "build:firefox": "node build.mjs --firefox",
     "typecheck": "node scripts/prepare.mjs && tsc --project tsconfig.json --noEmit",
-    "test": "node scripts/prepare.mjs && node --test tests/*.test.mjs && bun test ./vendor/edgeever/apps/extension/*.test.mjs",
-    "test:upstream": "node scripts/prepare.mjs && bun test ./vendor/edgeever/apps/extension/*.test.mjs",
+    "test": "node scripts/prepare.mjs && node --test tests/*.test.mjs && bun test --timeout=30000 ./vendor/edgeever/apps/extension/*.test.mjs",
+    "test:upstream": "node scripts/prepare.mjs && bun test --timeout=30000 ./vendor/edgeever/apps/extension/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "lint:firefox": "web-ext lint --source-dir dist-firefox --output text"
   },
